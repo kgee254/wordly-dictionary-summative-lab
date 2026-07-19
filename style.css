@@ -1,0 +1,120 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+:root {
+  --bg: ##f5f7fa;
+  --card: #ffffff;
+  --text: #333333;
+  --accent: #5b7fff;
+  --error: #ff4d4d;
+  --saved: #ffc107;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+  transition: 0.3s ease;
+}
+
+.container {
+  width: 100%;
+  max-width: 750px;
+  background: var(--card);
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+}
+
+h1 { text-align: center; color: var(--accent); margin-bottom: 10px; }
+.subtitle { text-align: center; color: #777; margin-bottom: 25px; }
+
+#search-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+#search-input {
+  flex: 1;
+  padding: 14px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  font-size: 16px;
+  transition: 0.2s;
+}
+#search-input:focus { border-color: var(--accent); outline: none; }
+
+button {
+  padding: 14px 18px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+  white-space: nowrap;
+}
+button:hover { transform: scale(1.05); }
+
+#clear-btn {
+  background: #6c757d;
+}
+#clear-btn:hover {
+  background: #5a6268;
+}
+
+.hidden { display: none; }
+
+#result { margin-top: 25px; }
+
+.word-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.word-top h2 { font-size: 2.2rem; }
+.saved-tag { color: var(--saved); font-weight: bold; }
+.phonetic { font-style: italic; color: #666; margin-bottom: 15px; }
+
+audio { width: 100%; margin-bottom: 15px; }
+
+.meaning-card {
+  background: #f9f9ff;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  border-left: 4px solid var(--accent);
+}
+.pos { font-weight: bold; color: var(--accent); text-transform: capitalize; margin-bottom: 5px; }
+.synonyms { font-size: 14px; color: #555; margin-top: 5px; }
+
+.error {
+  background: #ffe5e5;
+  color: var(--error);
+  padding: 12px;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 500;
+}
+
+#theme-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: transparent;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  #search-form { flex-direction: column; }
+ .hidden { display: none!important; }
+}
