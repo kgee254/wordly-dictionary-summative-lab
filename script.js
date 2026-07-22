@@ -6,6 +6,8 @@ const clearBtn = document.getElementById('clear-btn');
 
 const API_URL = 'https://api.dictionaryapi.dev/api/v2/entries/en/';
 
+document.addEventListener('DOMContentLoaded', renderSavedWords);
+
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   const word = input.value.trim().toLowerCase();
@@ -19,7 +21,8 @@ form.addEventListener('submit', (e) => {
 
 clearBtn.addEventListener('click', () => {
   input.value = '';
-  resultDiv.innerHTML = '<p>Start by searching for a word above 👆</p>';
+  resultDiv.innerHTML = '<p>Type in any word you would like to learn more about.</p>';
+  renderSavedWords();
   clearBtn.classList.add('hidden');
   input.focus();
 });
@@ -70,9 +73,11 @@ function displayWord(data) {
   });
 
   html += `<button id="save-btn">${isSaved? 'Unsave Word' : 'Save Word'}</button>`;
+  html += renderSavedWordsHTML();
   resultDiv.innerHTML = html;
 
   document.getElementById('save-btn').addEventListener('click', () => toggleSave(word));
+  attachSavedWordListeners();
 }
 
 function showError(message) {
@@ -88,6 +93,41 @@ function toggleSave(word) {
   }
   localStorage.setItem('savedWords', JSON.stringify(savedWords));
   getWord(word);
+}
+
+function getSavedWords(){
+  return JSON.parse(localStorage.getItem('savedWords')) || [];
+}
+
+function renderSavedWordsHTML(){
+  const savedWords = getSavedWords();
+  if (savedWords.length === 0) return '';
+
+  return `
+  <div class = "saved-section">
+    <h3> Saved Words </h3>
+    <div class = "saved-words-list">
+      ${savedWords.map(w => `<span class="saved-word" data-word="${w}">${w}</span>`).join('')}
+    </div>
+  </div>
+  `;
+}
+
+function renderSavedWords(){
+  if(resultDiv.querySelector('p') && resultDiv.querySelectorAll('.word-top').length === 0){
+    resultDiv.innerHTML = '<p>Type in any word you would like to learn more about.</p>' + renderSavedWordsHTML();
+    attachSavedWordListeners();
+  }
+}
+
+function attachSavedWordListeners(){
+  document.querySelectorAll('.saved-word').forEach(el => {
+    el.addEventListener('click', (e) => {
+      const word = e.target.dataset.word;
+      input.value = word;
+      getWord(word);
+    });
+  });
 }
 
 themeBtn.addEventListener('click', () => {
